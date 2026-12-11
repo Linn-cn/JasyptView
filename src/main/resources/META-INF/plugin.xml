@@ -1,0 +1,101 @@
+<idea-plugin>
+    <id>com.jasyptview.JasyptView</id>
+    <name>JasyptView</name>
+    <vendor>JasyptView</vendor>
+
+    <description><![CDATA[
+    <p><b>English</b></p>
+    <p><b>JasyptView</b> decrypts Jasypt <code>ENC(...)</code> values from Spring Boot <code>.yml</code>,
+    <code>.yaml</code>, and <code>.properties</code> files without modifying those files. Configure the key
+    once per project, see every encrypted value in one place, and re-encrypt the whole project when the key
+    changes.</p>
+
+    <ul>
+        <li><b>Inline decryption</b> — shows the decrypted value next to each token; click a hint to copy it.</li>
+        <li><b>Project-wide overview</b> — a tool window lists all encrypted values grouped by file, with search,
+            plaintext copy, and navigation back to the source line.</li>
+        <li><b>Flexible key sources</b> — auto detection from project configuration files, IDE Password Safe,
+            key file, environment variable, or JVM system property. The password is never written into the project.</li>
+        <li><b>Jasypt-compatible parameters</b> — algorithm, key obtention iterations, salt/IV generators, output type,
+            and custom property prefix/suffix are read from the project or configured explicitly.</li>
+        <li><b>Bulk re-encryption</b> — enter a new password, preview every new ciphertext, select what to update,
+            and write the changes back in place with undo support.</li>
+        <li><b>Interface language</b> — follows the IDE by default; English and Simplified Chinese can also be
+            selected manually in Settings.</li>
+        <li><b>Fast on large projects</b> — decrypted values are cached, scans are cached by file modification stamp,
+            and scanning runs in the background.</li>
+    </ul>
+
+    <p><b>Quick start</b>: open <b>Settings | Tools | JasyptView</b>, choose a key source (or keep
+    <i>Auto detect</i>), and open the <b>JasyptView</b> tool window on the right.</p>
+
+    <hr/>
+
+    <p><b>简体中文</b></p>
+    <p><b>JasyptView</b> 用于解密 Spring Boot 的 <code>.yml</code>、<code>.yaml</code> 与 <code>.properties</code>
+    配置中的 Jasypt <code>ENC(...)</code> 内容，并且<b>不会修改源文件</b>。每个项目只需配置一次密钥，
+    即可集中查看全部加密项，并在密钥更换后批量重新加密。</p>
+
+    <ul>
+        <li><b>编辑器内联解密</b> — 在 <code>ENC(...)</code> 右侧直接显示明文，点击可复制。</li>
+        <li><b>项目集中视图</b> — 独立工具窗口按文件分组列出所有加密项，支持搜索、复制明文和跳回源码位置。</li>
+        <li><b>多种密钥来源</b> — 自动识别项目配置、IDE 密码保险箱、密钥文件、环境变量、JVM 系统属性；
+            密钥只保存在 IDE 密码保险箱，不会写入项目。</li>
+        <li><b>兼容 Jasypt 参数</b> — 支持算法、迭代次数、Salt/IV 生成器、输出格式与自定义前缀后缀，
+            可从项目配置自动读取，也可手动指定。</li>
+        <li><b>批量重加密</b> — 输入新密钥后可预览全部新密文，勾选需要更新的配置并原地写回，支持撤销。</li>
+        <li><b>界面语言</b> — 默认跟随 IDE，也可以在设置中手动选择中文或英文。</li>
+        <li><b>大项目性能</b> — 解密结果与文件扫描均带缓存，项目扫描在后台线程执行。</li>
+    </ul>
+
+    <p><b>快速开始</b>：打开 <b>设置 | 工具 | JasyptView</b>，选择密钥来源（或保留“自动检测”），
+    然后打开右侧的 <b>JasyptView</b> 工具窗口。</p>
+    ]]></description>
+
+    <change-notes><![CDATA[
+    <b>0.1.5</b>
+    <ul>
+        <li>UI language follows the IDE (English / Chinese)<br/>界面语言跟随 IDE（中文 / 英文）</li>
+        <li>Plugin language can be selected manually in Settings<br/>可在设置中手动选择插件语言</li>
+    </ul>
+    <b>0.1.4</b>
+    <ul>
+        <li>Fixed inline plaintext registration for YAML and Properties<br/>修复 YAML/Properties 配置文件中不显示内联明文的问题</li>
+        <li>Clearer key source descriptions and plaintext display options<br/>重做密钥来源说明与明文显示选项</li>
+        <li>Tool window background and splitter polish<br/>优化工具窗口背景与分隔条</li>
+        <li>Fixed inline plaintext shifted by CRLF files<br/>修复 CRLF 换行文件中内联明文错行的问题</li>
+        <li>Plaintext shown by default in the tool window<br/>工具窗口默认直接显示明文</li>
+        <li>Fixed editor menu showing raw action keys<br/>修复编辑器右键菜单显示原始文案 key 的问题</li>
+        <li>Retry key resolution after indexing finishes<br/>修复启动后短暂提示找不到密钥、需等待一段时间才恢复的问题</li>
+    </ul>
+    ]]></change-notes>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends optional="true" config-file="jasyptview-yaml.xml">org.jetbrains.plugins.yaml</depends>
+    <depends optional="true" config-file="jasyptview-properties.xml">com.intellij.properties</depends>
+
+    <resource-bundle>messages.JasyptViewBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow id="JasyptView"
+                    factoryClass="com.jasyptview.ui.JasyptToolWindowFactory"
+                    anchor="right"
+                    icon="/icons/jasypt.svg"/>
+        <projectConfigurable id="com.jasyptview.settings"
+                             displayName="JasyptView"
+                             parentId="tools"
+                             instance="com.jasyptview.settings.JasyptConfigurable"/>
+        <notificationGroup id="JasyptView Notifications" displayType="BALLOON" isLogByDefault="true"/>
+    </extensions>
+
+    <actions>
+        <action id="JasyptView.EncryptSelection"
+                class="com.jasyptview.actions.EncryptSelectionAction">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+        <action id="JasyptView.DecryptSelection"
+                class="com.jasyptview.actions.DecryptSelectionAction">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

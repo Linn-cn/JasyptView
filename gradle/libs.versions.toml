@@ -1,0 +1,5 @@
+[versions]
+intellijPlatform = "2.20.1"
+
+[plugins]
+intellijPlatform = { id = "org.jetbrains.intellij.platform", version.ref = "intellijPlatform" }

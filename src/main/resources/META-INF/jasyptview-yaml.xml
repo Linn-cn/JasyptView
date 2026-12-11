@@ -1,0 +1,8 @@
+<idea-plugin>
+    <extensions defaultExtensionNs="com.intellij">
+        <codeInsight.inlayProvider language="yaml"
+                                   implementationClass="com.jasyptview.editor.JasyptInlayHintsProvider"
+                                   enabledByDefault="true"
+                                   settingsKeyId="jasyptview.inlay"/>
+    </extensions>
+</idea-plugin>
